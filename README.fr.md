@@ -1,7 +1,8 @@
-<!-- phil-dev source-sha256=b7ebc55fe6e361e4cc297ff742b5b0d283bdd9459e09056bea60754a70cf2b36 -->
+<!-- phil-dev source-sha256=f41a5efe8b95d6abcd74b9558f5589b773ae089c8d8881db29702decef4e62c6 -->
 # tilttek/fan-awards
 
-**Prix des fans votés en tours : candidatures ouvertes, demi-finale ouverte aux ajouts, finale classée avec « aucun prix », dépouillés par `phil/poll`.**
+**Prix des fans votés en tours : candidatures ouvertes, demi-finale ouverte aux ajouts, finale classée avec « aucun prix
+», dépouillés par `phil/poll`.**
 
 tilttek/fan-awards gère les prix qu'une communauté remet chaque année — meilleur roman, meilleur jeu, meilleure
 diffusion — de la première candidature à la cérémonie. Une édition compte ses catégories, chacune avec ses propres
@@ -55,6 +56,7 @@ composer require tilttek/fan-awards
 use Tilttek\FanAwards\Category;
 use Tilttek\FanAwards\FanAwards;
 use Tilttek\FanAwards\Nominee;
+use Tilttek\FanAwards\Phase;
 use Tilttek\FanAwards\Store\InMemoryAwardStore;
 
 $awards = new FanAwards(new InMemoryAwardStore(), $clock);
@@ -62,15 +64,15 @@ $awards = new FanAwards(new InMemoryAwardStore(), $clock);
 $awards->create('2027', 'Fan Awards 2027', [new Category('novel', 'Best novel')]);
 $awards->propose('2027', 'novel', new Nominee('the-long-road', 'The Long Road'));
 
-$awards->advance('2027');                     // nominations open
+$awards->advance('2027', Phase::Draft);       // nominations open
 $awards->vote('2027', 'novel', $voter, ['the-long-road', new Nominee('night-ferry', 'Night Ferry')]);
 
-$awards->advance('2027');                     // the semifinal, on the nominations' shortlist
-$awards->advance('2027');                     // the final, "no award" among its options
+$awards->advance('2027', Phase::Nomination);  // the semifinal, on the nominations' shortlist
+$awards->advance('2027', Phase::Semifinal);   // the final, "no award" among its options
 $awards->vote('2027', 'novel', $voter, ['night-ferry', 'no-award']);
 
-$awards->advance('2027');                     // counted: preview() for the organisers
-$awards->advance('2027');                     // announced
+$awards->advance('2027', Phase::Final);       // counted: preview() for the organisers
+$awards->advance('2027', Phase::Counted);     // announced
 $awards->results('2027', 'novel')->winners;   // and every phase's count
 ```
 

@@ -1,6 +1,7 @@
 # tilttek/fan-awards
 
-**Fan awards voted in rounds: open nominations, a semifinal open to write-ins, a ranked final with "no award", counted by `phil/poll`.**
+**Fan awards voted in rounds: open nominations, a semifinal open to write-ins, a ranked final with "no award", counted
+by `phil/poll`.**
 
 tilttek/fan-awards runs the awards a community gives each year — best novel, best game, best stream — from the first
 nomination to the ceremony. An edition holds its categories, each with its own rules: how many nominees a nomination
@@ -52,6 +53,7 @@ composer require tilttek/fan-awards
 use Tilttek\FanAwards\Category;
 use Tilttek\FanAwards\FanAwards;
 use Tilttek\FanAwards\Nominee;
+use Tilttek\FanAwards\Phase;
 use Tilttek\FanAwards\Store\InMemoryAwardStore;
 
 $awards = new FanAwards(new InMemoryAwardStore(), $clock);
@@ -59,15 +61,15 @@ $awards = new FanAwards(new InMemoryAwardStore(), $clock);
 $awards->create('2027', 'Fan Awards 2027', [new Category('novel', 'Best novel')]);
 $awards->propose('2027', 'novel', new Nominee('the-long-road', 'The Long Road'));
 
-$awards->advance('2027');                     // nominations open
+$awards->advance('2027', Phase::Draft);       // nominations open
 $awards->vote('2027', 'novel', $voter, ['the-long-road', new Nominee('night-ferry', 'Night Ferry')]);
 
-$awards->advance('2027');                     // the semifinal, on the nominations' shortlist
-$awards->advance('2027');                     // the final, "no award" among its options
+$awards->advance('2027', Phase::Nomination);  // the semifinal, on the nominations' shortlist
+$awards->advance('2027', Phase::Semifinal);   // the final, "no award" among its options
 $awards->vote('2027', 'novel', $voter, ['night-ferry', 'no-award']);
 
-$awards->advance('2027');                     // counted: preview() for the organisers
-$awards->advance('2027');                     // announced
+$awards->advance('2027', Phase::Final);       // counted: preview() for the organisers
+$awards->advance('2027', Phase::Counted);     // announced
 $awards->results('2027', 'novel')->winners;   // and every phase's count
 ```
 
