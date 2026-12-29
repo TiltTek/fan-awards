@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=3a35b8b17faf880dd3c4d12feecf59d82d51c5c188d57e94e0b2a8ea3f6a99c1 -->
+<!-- phil-dev source-sha256=65e503ea1c3d880686259314ef7153cdefbffb9eb8cfe52b2297a1a5c46c8913 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,16 @@
 Tous les changements notables de `tilttek/fan-awards` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.1-alpha - 2026-12-29
+
+### Corrigé
+
+- Une finale de 100 candidats à égalité qui offrait aussi « aucun prix » avait 101 options, une de plus que ce que
+  `phil/poll` accepte : aucun bulletin n'était reçu, la phase ne pouvait pas être fermée, et l'édition restait en finale.
+  Une catégorie dont la finale offre « aucun prix » prend maintenant 99 candidats, et `Refusal::TooManyCandidates`
+  au-delà : « aucun prix » garde toujours sa place.
+- Une édition déjà arrêtée là continue : `FanAwards::finalOptions()` donne ses 100 finalistes sans « aucun prix ».
 
 ## 0.2.0-alpha - 2026-12-26
 
