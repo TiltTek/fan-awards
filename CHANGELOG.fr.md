@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=65e503ea1c3d880686259314ef7153cdefbffb9eb8cfe52b2297a1a5c46c8913 -->
+<!-- phil-dev source-sha256=00a698b23efd6a125b3d00010ada3b48be1e55d37f127e4ac4f7e8d9deeb0a5c -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,19 @@
 Tous les changements notables de `tilttek/fan-awards` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.0-alpha - 2027-01-01
+
+**À la mise à niveau** : un magasin de l'application implémente `AwardStore::replaceCandidate()`, garde
+`Nominee::$withdrawn` avec le titre, et laisse `saveCount()` remplacer le décompte de la même phase.
+
+### Ajouté
+
+- `FanAwards::correct()` et `withdrawTitle()` changent ou retirent le titre et la référence d'un candidat, dans chaque
+  phase et dans les décomptes publiés, à part des bulletins. Effacer un votant laissait le titre qu'il avait ajouté, et
+  rien ne permettait de le corriger.
+- La documentation dit qu'un titre proposé est public et qu'un bulletin ne l'est pas, avec une phrase à montrer à côté
+  du champ.
 
 ## 0.2.1-alpha - 2026-12-29
 
